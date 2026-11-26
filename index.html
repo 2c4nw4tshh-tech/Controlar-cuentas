@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">⏰</span>
+          <span class="logo-text">Account Tracker</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div id="notif-status" class="notif-status notif-unknown" title="Estado de notificaciones">
+          <span class="notif-icon">🔔</span>
+          <span class="notif-label">Notificaciones</span>
+        </div>
+        <button class="btn btn-primary" id="btn-add">
+          <span>＋</span> Añadir cuenta
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main">
+      <!-- Empty state -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">📋</div>
+        <div class="empty-title">Sin cuentas todavía</div>
+        <div class="empty-sub">Pulsa "Añadir cuenta" para empezar a gestionar tus cuentas y sus horarios de activación.</div>
+        <button class="btn btn-primary" id="btn-add-empty">＋ Añadir primera cuenta</button>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrap" id="table-wrap" style="display:none">
+        <table class="accounts-table">
+          <thead>
+            <tr>
+              <th class="col-num">#</th>
+              <th class="col-name">Cuenta</th>
+              <th class="col-time">Hora de activación</th>
+              <th class="col-status">Estado</th>
+              <th class="col-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="accounts-body">
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- NEXT ALERT BANNER -->
+    <div class="next-alert" id="next-alert" style="display:none">
+      <span class="next-alert-icon">⏳</span>
+      <span id="next-alert-text">Próxima alerta en —</span>
+    </div>
+  </div>
+
+  <!-- MODAL ADD/EDIT -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Añadir cuenta</h2>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Nombre de la cuenta <span class="required">*</span></label>
+          <input type="text" class="form-input" id="inp-name" placeholder="Ej: Netflix Premium" maxlength="80" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">URL asociada <span class="optional">(opcional)</span></label>
+          <input type="url" class="form-input" id="inp-url" placeholder="https://..." />
+          <div class="form-hint">Si rellenas esto, el nombre será un enlace clicable.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hora de activación <span class="required">*</span></label>
+          <div class="time-picker-wrap">
+            <div class="time-picker">
+              <div class="time-col">
+                <button class="time-btn" id="hour-up">▲</button>
+                <div class="time-display" id="hour-display">00</div>
+                <button class="time-btn" id="hour-down">▼</button>
+                <div class="time-unit">h</div>
+              </div>
+              <div class="time-sep">:</div>
+              <div class="time-col">
+                <button class="time-btn" id="min-up">▲</button>
+                <div class="time-display" id="min-display">00</div>
+                <button class="time-btn" id="min-down">▼</button>
+                <div class="time-unit">min</div>
+              </div>
+            </div>
+            <div class="time-or">— o escribe —</div>
+            <input type="time" class="form-input time-input" id="inp-time" value="00:00" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notas <span class="optional">(opcional)</span></label>
+          <textarea class="form-input form-textarea" id="inp-notes" placeholder="Cualquier info extra…" maxlength="200" rows="2"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="btn-cancel">Cancelar</button>
+        <button class="btn btn-primary" id="btn-save">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE -->
+  <div class="modal-backdrop" id="confirm-backdrop">
+    <div class="modal modal-sm" id="confirm-modal">
+      <div class="modal-header">
+        <h2 class="modal-title">Eliminar cuenta</h2>
+        <button class="modal-close" id="confirm-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">¿Eliminar <strong id="confirm-name"></strong>? Esta acción no se puede deshacer.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="confirm-cancel">Cancelar</button>
+        <button class="btn btn-danger" id="confirm-ok">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
